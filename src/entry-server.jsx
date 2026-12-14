@@ -8,6 +8,7 @@ export { getHead, headToHtml } from './lib/seo';
 export { toMarkdown, llmsTxt, llmsFull, sitemapXml } from './lib/markdown';
 export { allRoutes, mdPath } from './lib/routes';
 export { allSlugs } from './data/blog';
+export { templateIds } from './data/templates';
 
 export const render = (path) =>
   renderToString(

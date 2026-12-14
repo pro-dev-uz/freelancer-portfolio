@@ -6,6 +6,7 @@ import { SITE, LANGS, splitPath, localePath, absUrl, mdPath } from './routes';
 import { homeMeta, blogMeta, notFoundMeta } from '../data/meta';
 import { getPost, getPosts } from '../data/blog';
 import { getFaqs, getServices, telegramUsername, instagramUrl } from '../data/translations';
+import { templates, getTemplate, templatesUi } from '../data/templates';
 
 const OG_LOCALE = { uz: 'uz_UZ', ru: 'ru_RU', en: 'en_US' };
 const OG_IMAGE = `${SITE}/og-image.png`;
@@ -70,6 +71,7 @@ export function getHead(pathname) {
   let type = 'website';
   let graph = [];
   let status = 200;
+  let demo = false;
 
   const website = {
     '@type': 'WebSite',
@@ -106,6 +108,25 @@ export function getHead(pathname) {
       },
       crumbs([['DevPro', localePath(lang, '/')], ['Blog', path]]),
     ];
+  } else if (rest === '/shablonlar') {
+    title = templatesUi[lang].metaTitle;
+    description = templatesUi[lang].metaDesc;
+    graph = [
+      {
+        '@type': 'CollectionPage',
+        url: absUrl(path),
+        name: title,
+        inLanguage: lang,
+        about: { '@id': `${SITE}/#business` },
+        hasPart: templates.map((t) => ({ '@type': 'WebPage', name: t.name[lang], url: absUrl(`/shablonlar/${t.id}`) })),
+      },
+      crumbs([['DevPro', localePath(lang, '/')], [templatesUi[lang].title, path]]),
+    ];
+  } else if (rest.startsWith('/shablonlar/') && lang === 'uz' && getTemplate(rest.slice(12))) {
+    const t = getTemplate(rest.slice(12));
+    title = `${t.name.uz} — landing page shabloni | DevPro`;
+    description = `${t.fit.uz} Tayyor landing page shabloni, biznesingizga moslab 1-3 kunda ishga tushiramiz. Landing page $50 dan.`;
+    demo = true;
   } else {
     const slug = rest.startsWith('/blog/') ? rest.slice(6) : null;
     const post = slug && getPost(slug, lang);
@@ -148,7 +169,8 @@ export function getHead(pathname) {
     canonical: absUrl(path),
     markdown: absUrl(mdPath(path)),
     ogLocale: OG_LOCALE[lang],
-    alternates: [
+    demo,
+    alternates: demo ? [] : [
       ...LANGS.map((l) => ({ hreflang: l, href: absUrl(localePath(l, rest)) })),
       { hreflang: 'x-default', href: absUrl(localePath('uz', rest)) },
     ],
@@ -163,9 +185,10 @@ export function headToHtml(h) {
   const t = [];
   const meta = (attr, key, content) => t.push(`<meta ${attr}="${key}" content="${esc(content)}" data-head>`);
   meta('name', 'description', h.description);
-  if (h.status === 404) meta('name', 'robots', 'noindex');
-  else {
-    meta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1');
+  // template demos hold sample businesses and prices: reachable, not indexed
+  if (h.status === 404 || h.demo) meta('name', 'robots', 'noindex, follow');
+  else meta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1');
+  if (h.status !== 404) {
     t.push(`<link rel="canonical" href="${h.canonical}" data-head>`);
     h.alternates.forEach((a) => t.push(`<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" data-head>`));
     t.push(`<link rel="alternate" type="text/markdown" href="${h.markdown}" data-head>`);

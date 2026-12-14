@@ -30,7 +30,7 @@ const page = (route) => {
     .replace('<!--app-html-->', ssr.render(route));
 };
 
-const routes = ssr.allRoutes(ssr.allSlugs);
+const routes = ssr.allRoutes(ssr.allSlugs, ssr.templateIds);
 for (const { path: route } of routes) {
   await write(route === '/' ? 'index.html' : `${route.slice(1)}.html`, page(route));
   await write(ssr.mdPath(route).slice(1), ssr.toMarkdown(route) + '\n');

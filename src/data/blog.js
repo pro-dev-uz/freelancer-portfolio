@@ -1,5 +1,6 @@
 import { Bot, Globe, GitCompareArrows, BrainCircuit, ShieldAlert, Bug, Lock, ShoppingCart, Smartphone, Clapperboard, Lightbulb } from 'lucide-react';
 import { morePosts, moreFaq } from './blogMore';
+import { morePosts2, moreFaq2 } from './blogMore2';
 import { blogFaq } from './blogFaq';
 import { faq2 } from './blogFaq2';
 
@@ -830,8 +831,8 @@ const posts = [
 ];
 
 // newest first; the 2026-12 batch lives in blogMore.js
-const all = [...morePosts, ...posts].sort((a, b) => b.date.localeCompare(a.date));
-const faqs = { ...blogFaq, ...faq2, ...moreFaq };
+const all = [...morePosts2, ...morePosts, ...posts].sort((a, b) => b.date.localeCompare(a.date));
+const faqs = { ...blogFaq, ...faq2, ...moreFaq, ...moreFaq2 };
 
 const view = (p, lang) => ({
   slug: p.slug, date: p.date, icon: p.icon, color: p.color, grad: p.grad, tags: p.tags,

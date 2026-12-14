@@ -9,6 +9,7 @@ import {
   getServices, getPricing, getProcessSteps, getFaqs, getProjects, getStats,
   telegramUsername, telegramBotUrl, instagramUrl,
 } from '../data/translations';
+import { templates, getTemplate, templatesUi } from '../data/templates';
 
 const L = {
   uz: { services: 'Xizmatlar', prices: 'Narxlar', from: 'dan', process: 'Ish jarayoni', projects: 'Loyihalar (jonli)', facts: 'Raqamlar', faq: "Ko'p beriladigan savollar", contact: 'Aloqa', blog: 'Blog maqolalari', short: 'Qisqa javob', langs: 'Boshqa tillar', source: 'Manba', published: 'Sana', contactLine: "Bepul maslahat va narx taklifi uchun Telegram'da yozing", pay: "To'lov 50/50: yarmi oldindan, yarmi topshirilganda. Topshirilgandan keyin 30 kun bepul tuzatish." },
@@ -75,10 +76,45 @@ function postMd(post, lang) {
   return out.join('\n\n');
 }
 
+const NL = String.fromCharCode(10);
+
+function templatesMd(lang) {
+  const ui = templatesUi[lang];
+  return [
+    `# ${ui.title}: ${ui.accent}`,
+    header(lang, '/shablonlar'),
+    ui.sub,
+    templates
+      .map((t) => `- [${t.name[lang]}](${absUrl(`/shablonlar/${t.id}`)}) — ${t.fit[lang]}${t.basedOn ? ` (${ui.basedOn}: https://${t.basedOn})` : ''}`)
+      .join(NL),
+    ui.note,
+    contact(lang),
+  ].join(NL + NL);
+}
+
+function demoMd(t) {
+  const d = t.d;
+  const out = [
+    `# ${t.name.uz} — landing page shabloni (DevPro)`,
+    `> Manba: ${absUrl(`/shablonlar/${t.id}`)} · ${templatesUi.uz.demo}`,
+    `${d.brand}: ${d.h1} ${d.h1b}`.trim(),
+    d.lede,
+    `## ${d.featTitle}` + NL + NL + d.features.map(([, a, b]) => `- **${a}** — ${b}`).join(NL),
+  ];
+  if (d.items) out.push(`## ${d.listTitle}` + NL + NL + d.items.map(([a, b, c]) => `- ${a} (${b}) — ${c}`).join(NL));
+  out.push('## Buyurtma' + NL + NL + `${t.fit.uz} Shu shablonda sayt: https://t.me/${telegramUsername}. Landing page $50 dan.`);
+  return out.join(NL + NL);
+}
+
 export function toMarkdown(pathname) {
   const { lang, rest } = splitPath(pathname);
   if (rest === '/') return homeMd(lang);
   if (rest === '/blog') return blogMd(lang);
+  if (rest === '/shablonlar') return templatesMd(lang);
+  if (rest.startsWith('/shablonlar/') && lang === 'uz') {
+    const t = getTemplate(rest.slice(12));
+    return t ? demoMd(t) : null;
+  }
   const post = rest.startsWith('/blog/') && getPost(rest.slice(6), lang);
   return post ? postMd(post, lang) : null;
 }
@@ -96,6 +132,7 @@ export function llmsTxt() {
     '',
     ...LANGS.map((l) => `- [Home, services, prices, projects, FAQ (${l})](${absUrl(mdPath(localePath(l, '/')))})`),
     ...LANGS.map((l) => `- [Blog index (${l})](${absUrl(mdPath(localePath(l, '/blog')))})`),
+    ...LANGS.map((l) => `- [Website templates (${l})](${absUrl(mdPath(localePath(l, '/shablonlar')))})`),
     '',
   ];
   LANGS.forEach((l) => {

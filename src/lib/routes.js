@@ -25,7 +25,11 @@ export const absUrl = (path) => SITE + (path === '/' ? '/' : path);
 // Markdown twin of a page: "/" -> "/index.md", "/ru/blog/x" -> "/ru/blog/x.md"
 export const mdPath = (path) => (path === '/' ? '/index.md' : `${path}.md`);
 
-export function allRoutes(slugs) {
-  const rests = ['/', '/blog', ...slugs.map((s) => `/blog/${s}`)];
-  return LANGS.flatMap((lang) => rests.map((rest) => ({ lang, rest, path: localePath(lang, rest) })));
+// Every indexable page. Template demos (/shablonlar/:id) exist in Uzbek only.
+export function allRoutes(slugs, templateIds = []) {
+  const rests = ['/', '/blog', '/shablonlar', ...slugs.map((s) => `/blog/${s}`)];
+  return [
+    ...LANGS.flatMap((lang) => rests.map((rest) => ({ lang, rest, path: localePath(lang, rest) }))),
+    ...templateIds.map((id) => ({ lang: 'uz', rest: `/shablonlar/${id}`, path: `/shablonlar/${id}`, demo: true })),
+  ];
 }
