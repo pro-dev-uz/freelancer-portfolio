@@ -1,4 +1,7 @@
-import { Bot, Globe, GitCompareArrows, BrainCircuit, ShieldAlert, Bug, Lock } from 'lucide-react';
+import { Bot, Globe, GitCompareArrows, BrainCircuit, ShieldAlert, Bug, Lock, ShoppingCart, Smartphone, Clapperboard, Lightbulb } from 'lucide-react';
+import { morePosts, moreFaq } from './blogMore';
+import { blogFaq } from './blogFaq';
+import { faq2 } from './blogFaq2';
 
 // ─── Blog posts ──────────────────────────────────────────────────
 // Each post: shared meta (slug, date, icon, color, tags) + per-lang
@@ -539,15 +542,308 @@ const posts = [
     },
   },
 
+  {
+    slug: 'onlayn-dokon-ochish',
+    date: '2026-10-23',
+    icon: ShoppingCart,
+    color: 'from-rose-600 to-pink-400',
+    grad: ['#e11d48', '#fb7185'],
+    tags: ['E-Commerce', 'Biznes', 'Narx'],
+    uz: {
+      title: "Onlayn do'kon ochish: qayerdan boshlash, narx va qadamlar",
+      excerpt: "Sayt, Telegram bot yoki ikkalasi? Onlayn do'kon uchun nima kerak, qancha turadi va birinchi buyurtmagacha qadamlar.",
+      read: '6 daqiqa',
+      body: [
+        { h: "Onlayn do'kon uchun nima kerak?", p: [
+          "Har qanday onlayn do'konning asosi to'rtta: mahsulot katalogi (rasm, narx, tavsif), savat va buyurtma berish, to'lov (Click, Payme yoki naqd), va buyurtmalarni boshqarish uchun admin panel.",
+          "Shular bo'lsa — do'kon ishlaydi. Qolgan hamma narsa (aksiyalar, bonuslar, analitika) keyin qo'shiladi.",
+        ]},
+        { h: 'Sayt, Telegram bot yoki ikkalasi?', p: [
+          "O'zbekistonda xaridorlarning katta qismi Telegram'da. Shuning uchun ko'p bizneslar uchun eng tez start — Telegram bot-do'kon: mijoz botga kiradi, mahsulot tanlaydi, buyurtma beradi. Web sayt esa Google'dan yangi mijoz olib keladi va ishonch beradi.",
+          "Eng kuchli variant — ikkalasi bitta bazaga ulangan: mahsulotni bir joyda qo'shasiz, u ham saytda, ham botda chiqadi.",
+        ]},
+        { h: 'Qancha turadi?', p: [
+          "Narx katalog hajmi, to'lov integratsiyasi va admin panel imkoniyatlariga bog'liq. Bizda oddiy loyihalar $50 dan, to'lov va admin panelli to'liq tizimlar $150 dan boshlanadi; katta do'konlar narxi kelishiladi.",
+          "Aniq narxni mahsulotlar soni va kerakli funksiyalarni bilganimizdan keyin aytamiz — bepul maslahatda.",
+        ]},
+        { h: 'Birinchi buyurtmagacha qadamlar', p: [
+          "1) Mahsulotlar ro'yxati va rasmlarni tayyorlang. 2) To'lov usulini tanlang. 3) Biz do'konni quramiz va sinab ko'ramiz. 4) Do'konni ijtimoiy tarmoqlarda e'lon qilasiz. Odatda bot-do'kon 1–2 haftada, sayt+bot birga 2–4 haftada tayyor bo'ladi.",
+        ]},
+      ],
+    },
+    ru: {
+      title: 'Как открыть интернет-магазин: с чего начать, цена и шаги',
+      excerpt: 'Сайт, Telegram бот или оба? Что нужно для интернет-магазина, сколько стоит и шаги до первого заказа.',
+      read: '6 минут',
+      body: [
+        { h: 'Что нужно интернет-магазину?', p: [
+          'Основа любого онлайн-магазина — четыре вещи: каталог товаров (фото, цена, описание), корзина и оформление заказа, оплата (Click, Payme или наличные) и админ-панель для управления заказами.',
+          'Если это есть — магазин работает. Всё остальное (акции, бонусы, аналитика) добавляется позже.',
+        ]},
+        { h: 'Сайт, Telegram бот или оба?', p: [
+          'В Узбекистане большая часть покупателей в Telegram. Поэтому самый быстрый старт для многих — бот-магазин: клиент заходит в бот, выбирает товар, оформляет заказ. А сайт приводит новых клиентов из Google и вызывает доверие.',
+          'Самый сильный вариант — оба, подключённые к одной базе: добавляете товар в одном месте — он появляется и на сайте, и в боте.',
+        ]},
+        { h: 'Сколько стоит?', p: [
+          'Цена зависит от размера каталога, интеграции оплаты и возможностей админки. У нас простые проекты — от $50, полные системы с оплатой и админкой — от $150; цена крупных магазинов договорная.',
+          'Точную цену назовём, узнав количество товаров и нужные функции — на бесплатной консультации.',
+        ]},
+        { h: 'Шаги до первого заказа', p: [
+          '1) Подготовьте список товаров и фото. 2) Выберите способ оплаты. 3) Мы делаем магазин и тестируем. 4) Вы анонсируете магазин в соцсетях. Обычно бот-магазин готов за 1–2 недели, сайт+бот — за 2–4 недели.',
+        ]},
+      ],
+    },
+    en: {
+      title: 'Opening an online store: where to start, cost and steps',
+      excerpt: 'Website, Telegram bot or both? What an online store needs, what it costs, and the steps to your first order.',
+      read: '6 min',
+      body: [
+        { h: 'What does an online store need?', p: [
+          'Every online store rests on four things: a product catalog (photos, price, description), cart and checkout, payment (Click, Payme or cash), and an admin panel to manage orders.',
+          'With these, the store works. Everything else (promotions, bonuses, analytics) can be added later.',
+        ]},
+        { h: 'Website, Telegram bot or both?', p: [
+          'In Uzbekistan many buyers live in Telegram, so for many businesses the fastest start is a bot store: the customer opens the bot, picks a product, places an order. A website brings new customers from Google and builds trust.',
+          'The strongest option is both, connected to one database: add a product once and it appears on the site and in the bot.',
+        ]},
+        { h: 'How much does it cost?', p: [
+          'Price depends on catalog size, payment integration and admin features. With us, simple projects start from $50 and full systems with payments and admin from $150; large stores are negotiable.',
+          'We give an exact price once we know your product count and features — in a free consultation.',
+        ]},
+        { h: 'Steps to the first order', p: [
+          '1) Prepare your product list and photos. 2) Choose a payment method. 3) We build and test the store. 4) You announce it on social media. A bot store is usually ready in 1–2 weeks, site + bot in 2–4 weeks.',
+        ]},
+      ],
+    },
+  },
+
+  {
+    slug: 'android-ilova-yaratish-narxi',
+    date: '2026-10-23',
+    icon: Smartphone,
+    color: 'from-green-600 to-emerald-400',
+    grad: ['#16a34a', '#4ade80'],
+    tags: ['Android', 'Ilova', 'Narx'],
+    uz: {
+      title: 'Android ilova yaratish qancha turadi va qancha vaqt oladi?',
+      excerpt: "Mobil ilova narxiga nima ta'sir qiladi, qachon ilova kerak, qachon sayt yoki bot yetarli, va Play Store'ga chiqarish jarayoni.",
+      read: '5 daqiqa',
+      body: [
+        { h: 'Sizga haqiqatan ilova kerakmi?', p: [
+          "Ilova — eng qimmat yo'l. Agar mijozlaringiz siz bilan oyiga bir-ikki marta aloqa qilsa, sayt yoki Telegram bot yetarli va arzonroq. Ilova esa mijoz har kuni yoki tez-tez foydalanadigan xizmatlar uchun mantiqli: yetkazib berish, taksi, bonus kartalar, o'quv platformalari.",
+        ]},
+        { h: "Narxga nima ta'sir qiladi?", p: [
+          "Ekranlar soni, ro'yxatdan o'tish, to'lov, xarita/geolokatsiya, push-bildirishnomalar, offline ishlash va server (backend) qismi. Har bir qo'shimcha funksiya ish hajmini oshiradi.",
+          "Bizda ilovalar React Native'da yoziladi — bu bitta kod bazasidan Android (kerak bo'lsa keyin iOS) chiqarish imkonini beradi va xarajatni kamaytiradi.",
+        ]},
+        { h: 'Narx va muddat', p: [
+          "Ilova loyihalari bizda $150 dan boshlanadi; murakkab ilovalar (to'lov, xarita, kuryer tizimi) narxi loyiha hajmiga qarab kelishiladi. Oddiy ilova odatda 2–4 haftada, murakkablari 1–2 oyda tayyor bo'ladi.",
+        ]},
+        { h: "Play Store'ga chiqarish", p: [
+          "Ilova tayyor bo'lgach, Google Play'ga joylaymiz: dasturchi akkaunti, ilova sahifasi, skrinshotlar, maxfiylik siyosati. Google tekshiruvi odatda bir necha kun oladi. Bu jarayonni ham to'liq o'zimiz bajaramiz.",
+        ]},
+      ],
+    },
+    ru: {
+      title: 'Сколько стоит создать Android приложение и сколько это займёт?',
+      excerpt: 'Что влияет на цену мобильного приложения, когда оно нужно, когда хватит сайта или бота, и как публикуется в Play Store.',
+      read: '5 минут',
+      body: [
+        { h: 'Вам точно нужно приложение?', p: [
+          'Приложение — самый дорогой путь. Если клиенты обращаются к вам раз-два в месяц, хватит сайта или Telegram бота, и это дешевле. Приложение оправдано для сервисов ежедневного использования: доставка, такси, бонусные карты, обучающие платформы.',
+        ]},
+        { h: 'Что влияет на цену?', p: [
+          'Количество экранов, регистрация, оплата, карта/геолокация, push-уведомления, офлайн-режим и серверная часть (backend). Каждая функция увеличивает объём работы.',
+          'Мы пишем приложения на React Native — это позволяет выпустить Android (а при необходимости и iOS) из одной кодовой базы и снижает затраты.',
+        ]},
+        { h: 'Цена и сроки', p: [
+          'Приложения у нас — от $150; цена сложных приложений (оплата, карта, курьерская система) договорная по объёму. Простое приложение обычно готово за 2–4 недели, сложное — за 1–2 месяца.',
+        ]},
+        { h: 'Публикация в Play Store', p: [
+          'Когда приложение готово, публикуем его в Google Play: аккаунт разработчика, страница приложения, скриншоты, политика конфиденциальности. Проверка Google обычно занимает несколько дней. Этот процесс мы тоже берём на себя.',
+        ]},
+      ],
+    },
+    en: {
+      title: 'How much does an Android app cost and how long does it take?',
+      excerpt: 'What drives mobile app pricing, when you need an app versus a site or bot, and how publishing to the Play Store works.',
+      read: '5 min',
+      body: [
+        { h: 'Do you really need an app?', p: [
+          'An app is the most expensive route. If customers contact you once or twice a month, a website or Telegram bot is enough and cheaper. An app makes sense for daily-use services: delivery, taxi, loyalty cards, learning platforms.',
+        ]},
+        { h: 'What affects the price?', p: [
+          'Number of screens, sign-up, payments, maps/geolocation, push notifications, offline mode and the server (backend). Every feature adds work.',
+          'We build apps in React Native — one codebase ships Android (and iOS later if needed), which lowers cost.',
+        ]},
+        { h: 'Price and timeline', p: [
+          'Apps start from $150 with us; complex apps (payments, maps, courier system) are priced by scope. A simple app is usually ready in 2–4 weeks, complex ones in 1–2 months.',
+        ]},
+        { h: 'Publishing to the Play Store', p: [
+          'Once ready, we publish to Google Play: developer account, store listing, screenshots, privacy policy. Google review usually takes a few days. We handle this whole process too.',
+        ]},
+      ],
+    },
+  },
+
+  {
+    slug: 'reklama-rolik-tayyorlash',
+    date: '2026-10-23',
+    icon: Clapperboard,
+    color: 'from-fuchsia-600 to-pink-300',
+    grad: ['#c026d3', '#f0abfc'],
+    tags: ['Video', 'Reklama', 'Montaj'],
+    uz: {
+      title: 'Reklama rolik tayyorlash: syomkadan tayyor videogacha',
+      excerpt: "Biznesingiz uchun video qanday tayyorlanadi, narxga nima ta'sir qiladi va Instagram/Telegram uchun qanday video ishlaydi.",
+      read: '5 daqiqa',
+      body: [
+        { h: 'Nega video kerak?', p: [
+          "Bugun Instagram va Telegram'da eng ko'p ko'riladigan kontent — qisqa video. Yaxshi rolik mahsulotingizni 15–30 soniyada tushuntiradi va matndan ko'ra ko'proq ishonch uyg'otadi.",
+        ]},
+        { h: 'Jarayon: syomkadan natijagacha', p: [
+          "1) Ssenariy — nima aytamiz va kimga. 2) Syomka — bizning studiyamizda yoki sizning joyingizda. 3) Montaj — kesish, musiqa, matn, rang korreksiyasi. 4) Formatlash — Reels, Stories, YouTube uchun alohida o'lchamlar.",
+          "Hammasini bir jamoa qilgani uchun siz turli odamlarni qidirib yurmaysiz — g'oyadan tayyor videogacha bitta joyda.",
+        ]},
+        { h: "Narxga nima ta'sir qiladi?", p: [
+          "Video uzunligi, syomka joyi va kunlar soni, aktyorlar, motion graphics (animatsiya) va nechta format kerakligi. Bitta syomkadan bir nechta qisqa video chiqarish — eng tejamkor yo'l.",
+          "Aniq narxni ssenariy va hajmni kelishgandan keyin aytamiz — baholash bepul.",
+        ]},
+        { h: 'Qanday video ishlaydi?', p: [
+          "Birinchi 2 soniyada e'tiborni tortish, aniq bitta xabar, subtitr (ko'pchilik ovozsiz ko'radi) va oxirida aniq chaqiriq: 'Telegram'ga yozing', 'Buyurtma bering'. Uzun va umumiy videolar kamroq ishlaydi.",
+        ]},
+      ],
+    },
+    ru: {
+      title: 'Производство рекламного ролика: от съёмки до готового видео',
+      excerpt: 'Как делается видео для бизнеса, что влияет на цену и какие ролики работают в Instagram/Telegram.',
+      read: '5 минут',
+      body: [
+        { h: 'Зачем видео?', p: [
+          'Сегодня самый просматриваемый контент в Instagram и Telegram — короткие видео. Хороший ролик объясняет продукт за 15–30 секунд и вызывает больше доверия, чем текст.',
+        ]},
+        { h: 'Процесс: от съёмки до результата', p: [
+          '1) Сценарий — что говорим и кому. 2) Съёмка — в нашей студии или у вас. 3) Монтаж — нарезка, музыка, текст, цветокоррекция. 4) Форматирование — отдельные размеры для Reels, Stories, YouTube.',
+          'Всё делает одна команда, поэтому не нужно искать разных людей — от идеи до готового видео в одном месте.',
+        ]},
+        { h: 'Что влияет на цену?', p: [
+          'Длина видео, место и количество дней съёмки, актёры, motion graphics и количество форматов. Снять несколько коротких роликов за одну съёмку — самый экономный путь.',
+          'Точную цену назовём после согласования сценария и объёма — оценка бесплатная.',
+        ]},
+        { h: 'Какие видео работают?', p: [
+          'Захват внимания в первые 2 секунды, одно чёткое сообщение, субтитры (многие смотрят без звука) и в конце ясный призыв: «Напишите в Telegram», «Закажите». Длинные и общие видео работают хуже.',
+        ]},
+      ],
+    },
+    en: {
+      title: 'Producing an ad video: from shoot to finished video',
+      excerpt: 'How a business video is made, what affects the price, and which videos work on Instagram/Telegram.',
+      read: '5 min',
+      body: [
+        { h: 'Why video?', p: [
+          'Short video is the most-watched content on Instagram and Telegram today. A good clip explains your product in 15–30 seconds and builds more trust than text.',
+        ]},
+        { h: 'The process: shoot to result', p: [
+          '1) Script — what we say and to whom. 2) Shoot — in our studio or at your location. 3) Edit — cutting, music, text, color grading. 4) Formatting — separate sizes for Reels, Stories, YouTube.',
+          'One team does it all, so you don’t chase different people — from idea to finished video in one place.',
+        ]},
+        { h: 'What affects the price?', p: [
+          'Video length, shoot location and days, actors, motion graphics, and how many formats you need. Getting several short clips from one shoot is the most economical route.',
+          'We give an exact price once script and scope are agreed — the estimate is free.',
+        ]},
+        { h: 'Which videos work?', p: [
+          'Grab attention in the first 2 seconds, one clear message, subtitles (many watch muted) and a clear call at the end: "Message us on Telegram", "Order now". Long, generic videos perform worse.',
+        ]},
+      ],
+    },
+  },
+
+  {
+    slug: 'biznes-uchun-telegram-bot-goyalari',
+    date: '2026-10-23',
+    icon: Lightbulb,
+    color: 'from-sky-600 to-sky-400',
+    grad: ['#0284c7', '#38bdf8'],
+    tags: ['Telegram Bot', 'G‘oyalar', 'Biznes'],
+    uz: {
+      title: 'Biznes uchun Telegram bot: 8 ta foydali g‘oya',
+      excerpt: "Restoran, do'kon, o'quv markazi, klinika va boshqalar uchun Telegram bot qanday vaqt va pulni tejaydi — real misollar.",
+      read: '5 daqiqa',
+      body: [
+        { h: 'Savdo va buyurtma', p: [
+          "1) Bot-do'kon — katalog, savat, to'lov. 2) Restoran/kafe uchun menyu va yetkazib berish buyurtmasi. 3) Ariza qabul qiluvchi bot — mijoz ma'lumotini avtomatik yig'ib, menejerga yuboradi.",
+        ]},
+        { h: 'Xizmat va yozilish', p: [
+          "4) Klinika, go'zallik saloni yoki ustaxona uchun onlayn navbat/yozilish. 5) O'quv markazi uchun kursga ro'yxatdan o'tish, dars jadvali va to'lov eslatmalari.",
+        ]},
+        { h: 'Ichki ishlar va avtomatlashtirish', p: [
+          "6) Hujjat generatori — shablon bo'yicha shartnoma, hisob yoki yo'l varaqasini bir zumda tayyorlaydi. 7) Xodimlar uchun hisobot boti — kunlik ma'lumot bir joyga yig'iladi. 8) FAQ-bot — eng ko'p beriladigan savollarga 24/7 javob beradi.",
+          "Masalan, biz transport firmalari uchun hujjatlarni avtomatik tayyorlovchi bot qurganmiz — qo'lda soatlab ketadigan ish bir necha soniyada bajariladi.",
+        ]},
+        { h: 'Qaysi biridan boshlash kerak?', p: [
+          "Eng ko'p vaqt oladigan, takrorlanadigan ishingizni toping — bot aynan shuni avtomatlashtirsin. Kichik bot ham oyiga o'nlab soat tejaydi. Bepul maslahatda biznesingiz uchun eng foydali g'oyani birga tanlaymiz.",
+        ]},
+      ],
+    },
+    ru: {
+      title: 'Telegram бот для бизнеса: 8 полезных идей',
+      excerpt: 'Как Telegram бот экономит время и деньги ресторану, магазину, учебному центру, клинике и другим — реальные примеры.',
+      read: '5 минут',
+      body: [
+        { h: 'Продажи и заказы', p: [
+          '1) Бот-магазин — каталог, корзина, оплата. 2) Меню и заказ доставки для ресторана/кафе. 3) Бот приёма заявок — автоматически собирает данные клиента и отправляет менеджеру.',
+        ]},
+        { h: 'Услуги и запись', p: [
+          '4) Онлайн-запись для клиники, салона красоты или мастерской. 5) Для учебного центра — регистрация на курсы, расписание и напоминания об оплате.',
+        ]},
+        { h: 'Внутренние процессы и автоматизация', p: [
+          '6) Генератор документов — мгновенно готовит договор, счёт или путевой лист по шаблону. 7) Бот отчётов для сотрудников — ежедневные данные в одном месте. 8) FAQ-бот — отвечает на частые вопросы 24/7.',
+          'Например, мы сделали бот, автоматически готовящий документы для транспортных компаний — работа, занимавшая часы, выполняется за секунды.',
+        ]},
+        { h: 'С чего начать?', p: [
+          'Найдите самую долгую повторяющуюся задачу — пусть бот автоматизирует именно её. Даже небольшой бот экономит десятки часов в месяц. На бесплатной консультации вместе выберем самую полезную идею для вашего бизнеса.',
+        ]},
+      ],
+    },
+    en: {
+      title: 'Telegram bots for business: 8 useful ideas',
+      excerpt: 'How a Telegram bot saves time and money for restaurants, stores, training centers, clinics and more — real examples.',
+      read: '5 min',
+      body: [
+        { h: 'Sales and orders', p: [
+          '1) A bot store — catalog, cart, payment. 2) Menu and delivery ordering for a restaurant/cafe. 3) A lead-intake bot — collects customer details automatically and forwards them to a manager.',
+        ]},
+        { h: 'Services and booking', p: [
+          '4) Online booking for a clinic, beauty salon or workshop. 5) For a training center — course sign-up, class schedule and payment reminders.',
+        ]},
+        { h: 'Internal work and automation', p: [
+          '6) A document generator — instantly prepares a contract, invoice or waybill from a template. 7) A staff reporting bot — daily data in one place. 8) An FAQ bot — answers common questions 24/7.',
+          'For example, we built a bot that generates documents for transport companies automatically — work that took hours now takes seconds.',
+        ]},
+        { h: 'Where to start?', p: [
+          'Find your most time-consuming repetitive task and let the bot automate exactly that. Even a small bot saves dozens of hours a month. In a free consultation we’ll pick the most useful idea for your business together.',
+        ]},
+      ],
+    },
+  },
+
 ];
 
-export const getPosts = (lang) =>
-  posts.map((p) => ({ slug: p.slug, date: p.date, icon: p.icon, color: p.color, grad: p.grad, tags: p.tags, ...p[lang] }));
+// newest first; the 2026-12 batch lives in blogMore.js
+const all = [...morePosts, ...posts].sort((a, b) => b.date.localeCompare(a.date));
+const faqs = { ...blogFaq, ...faq2, ...moreFaq };
+
+const view = (p, lang) => ({
+  slug: p.slug, date: p.date, icon: p.icon, color: p.color, grad: p.grad, tags: p.tags,
+  ...p[lang],
+  ...(faqs[p.slug]?.[lang] || {}), // tldr + faq, when written
+});
+
+export const getPosts = (lang) => all.map((p) => view(p, lang));
 
 export const getPost = (slug, lang) => {
-  const p = posts.find((x) => x.slug === slug);
-  if (!p) return null;
-  return { slug: p.slug, date: p.date, icon: p.icon, color: p.color, grad: p.grad, tags: p.tags, ...p[lang] };
+  const p = all.find((x) => x.slug === slug);
+  return p ? view(p, lang) : null;
 };
 
-export const allSlugs = posts.map((p) => p.slug);
+export const allSlugs = all.map((p) => p.slug);

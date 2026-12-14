@@ -1,48 +1,42 @@
+import { Fragment, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider } from './context/LanguageContext';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Grain from './components/ui/Grain';
-import Cursor from './components/ui/Cursor';
-import LenisProvider from './components/ui/LenisProvider';
+import Spine from './components/Spine';
+import BackCover from './components/BackCover';
 import Home from './pages/Home';
 import BlogIndex from './pages/BlogIndex';
 import BlogPost from './pages/BlogPost';
+import NotFound from './pages/NotFound';
+import { getHead, applyHead } from './lib/seo';
 
-// Reset scroll to top on route change (hash links handled by Lenis).
-function ScrollToTop() {
+// On a client-side route change: update <head> and reset the scroll
+// (a #hash is left to the browser).
+function RouteEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    applyHead(getHead(pathname));
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
 }
 
-function App() {
+export default function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <LenisProvider />
-        <Grain />
-        <Cursor />
-        <ScrollToTop />
-        <div className="min-h-screen bg-bg text-ink">
-          <Navbar />
-          <main>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/blog" element={<BlogIndex />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </LanguageProvider>
-    </ThemeProvider>
+    <>
+      <RouteEffects />
+      <Spine />
+      <main>
+        <Routes>
+          {['', '/ru', '/en'].map((p) => (
+            <Fragment key={p}>
+              <Route path={p || '/'} element={<Home />} />
+              <Route path={`${p}/blog`} element={<BlogIndex />} />
+              <Route path={`${p}/blog/:slug`} element={<BlogPost />} />
+            </Fragment>
+          ))}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <BackCover />
+    </>
   );
 }
-
-export default App;

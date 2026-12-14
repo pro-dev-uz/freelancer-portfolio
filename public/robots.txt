@@ -1,8 +1,8 @@
+# pro-dev.uz — everyone is welcome, AI crawlers included.
+# AI agents: every page has a Markdown twin (append .md, or send
+# "Accept: text/markdown"). Start at https://pro-dev.uz/llms.txt
+
 User-agent: *
 Allow: /
 
-# Sitemaps
 Sitemap: https://pro-dev.uz/sitemap.xml
-
-# Crawl-delay (optional, helps server load)
-Crawl-delay: 1

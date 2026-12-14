@@ -1,6 +1,6 @@
 import {
   Bot, Globe, Smartphone, Star, ShoppingCart,
-  MessageCircle, Send, BarChart3, Clapperboard, Leaf, FileText, Building2, ShieldCheck,
+  MessageCircle, Send, BarChart3, Clapperboard, Leaf, FileText, Building2, ShieldCheck, Truck,
 } from 'lucide-react';
 
 // ─── Simple UI strings ───────────────────────────────────────────
@@ -78,12 +78,6 @@ export const strings = {
     'projects.subtitle': 'Muvaffaqiyatli tugatilgan loyihalardan namunalar',
     'projects.order_similar': "Shunga o'xshash buyurtma",
     'projects.view': "Ko'rish",
-
-    // Testimonials
-    'testimonials.tag': 'Sharhlar',
-    'testimonials.title1': 'Mijozlar',
-    'testimonials.title2': 'Fikri',
-    'testimonials.subtitle': 'Oldingi mijozlarimizning haqiqiy sharhlari',
 
     // FAQ
     'faq.tag': 'FAQ',
@@ -183,11 +177,6 @@ export const strings = {
     'projects.order_similar': 'Заказать похожий',
     'projects.view': 'Посмотреть',
 
-    'testimonials.tag': 'Отзывы',
-    'testimonials.title1': 'Мнение',
-    'testimonials.title2': 'клиентов',
-    'testimonials.subtitle': 'Реальные отзывы наших предыдущих клиентов',
-
     'faq.tag': 'FAQ',
     'faq.title1': 'Часто',
     'faq.title2': 'задаваемые вопросы',
@@ -282,11 +271,6 @@ export const strings = {
     'projects.subtitle': 'Examples of successfully completed projects',
     'projects.order_similar': 'Order similar',
     'projects.view': 'View',
-
-    'testimonials.tag': 'Reviews',
-    'testimonials.title1': 'Client',
-    'testimonials.title2': 'Feedback',
-    'testimonials.subtitle': 'Real reviews from our previous clients',
 
     'faq.tag': 'FAQ',
     'faq.title1': 'Frequently',
@@ -463,30 +447,6 @@ const processText = {
 
 export const getProcessSteps = (lang) => processText[lang];
 
-// ─── Testimonials ────────────────────────────────────────────────
-const testimonialsText = {
-  uz: [
-    { name: 'Aziz R.', role: "Online do'kon egasi", text: "E-commerce bot yasatdim, juda tez va sifatli chiqdi. Mijozlarim botdan buyurtma berishni juda yoqtirishdi. Tavsiya qilaman!", rating: 5 },
-    { name: 'Nodira K.', role: 'Marketing mutaxassisi', text: "Kompaniyamiz uchun landing page yasatdi. Dizayni juda chiroyli, mobilda ham mukammal ishlaydi. Natija kutganimdan ham yaxshi chiqdi!", rating: 5 },
-    { name: 'Sardor M.', role: 'Startup asoschisi', text: "CRM tizimi buyurtma qildim, 5 kunda tayyor bo'ldi. Ish jarayoni juda professional, doimo xabar berib turdi.", rating: 5 },
-    { name: 'Dilshod T.', role: 'Taxi xizmati rahbari', text: "Taxi boti yasatdim, haydovchilar va yo'lovchilar uchun ajoyib tizim chiqdi. 3 oydan beri muammosiz ishlayapti.", rating: 5 },
-  ],
-  ru: [
-    { name: 'Азиз Р.', role: 'Владелец интернет-магазина', text: 'Заказал E-commerce бота — быстро и качественно. Клиентам очень нравится заказывать через бота. Рекомендую!', rating: 5 },
-    { name: 'Нодира К.', role: 'Маркетинг специалист', text: 'Сделал лендинг для нашей компании. Красивый дизайн, отлично работает на мобильных. Результат превзошёл ожидания!', rating: 5 },
-    { name: 'Сардор М.', role: 'Основатель стартапа', text: 'Заказал CRM систему, была готова за 5 дней. Очень профессиональный подход, всегда держал в курсе.', rating: 5 },
-    { name: 'Дильшод Т.', role: 'Руководитель такси-сервиса', text: 'Заказал бота для такси — отличная система для водителей и пассажиров. Уже 3 месяца работает без сбоев.', rating: 5 },
-  ],
-  en: [
-    { name: 'Aziz R.', role: 'Online store owner', text: 'Had an e-commerce bot built — fast and quality work. My customers love ordering through the bot. Highly recommend!', rating: 5 },
-    { name: 'Nodira K.', role: 'Marketing specialist', text: 'Built a landing page for our company. Beautiful design, works perfectly on mobile. The result exceeded my expectations!', rating: 5 },
-    { name: 'Sardor M.', role: 'Startup founder', text: 'Ordered a CRM system, was ready in 5 days. Very professional process, always kept me updated.', rating: 5 },
-    { name: 'Dilshod T.', role: 'Taxi service manager', text: 'Had a taxi bot built — amazing system for drivers and passengers. Running without issues for 3 months.', rating: 5 },
-  ],
-};
-
-export const getTestimonials = (lang) => testimonialsText[lang];
-
 // ─── FAQs ────────────────────────────────────────────────────────
 const faqsText = {
   uz: [
@@ -524,6 +484,7 @@ const projectsConfig = [
   { icon: Leaf,          color: 'from-lime-500 to-green-400',    link: 'https://www.idealagrohimoya.uz' },
   { icon: Star,          color: 'from-pink-500 to-rose-400',     link: 'https://koreyapro.uz' },
   { icon: Building2,     color: 'from-amber-500 to-yellow-400',  link: 'https://hotelqueens.uz' },
+  { icon: Truck,         color: 'from-orange-500 to-red-400',    link: 'https://qimmatyuklar.uz' },
   // ── BOTTOM ROW — Telegram botlar ──────────────────────────────────
   { icon: Bot,           color: 'from-violet-500 to-purple-400', link: 'https://t.me/ilimbilimBot' },
   { icon: FileText,      color: 'from-green-500 to-emerald-400', link: 'https://t.me/avtohujjat_bot' },
@@ -537,6 +498,7 @@ const projectsText = {
     { title: 'Ideal Agro Himoya — Agro Sayt', description: "Fermerlar uchun sertifikatlangan agro-himoya tizimi — akaritsidlar, insektitsidlar, fungitsidlar, herbitsidlar va o'g'itlar katalogi, ISO 9001 sertifikatlangan", tags: ['React', 'Tailwind', 'Vite'] },
     { title: 'Koreyapro.uz — Konsalting Sayt', description: "Andijondagi Koreya Pro Center uchun zamonaviy ko'p tilli web sayt — koreys tili kurslari, Koreyaga o'qishga yo'naltirish, viza va universitetlarga qabul jarayoni", tags: ['Next.js', 'Tailwind', 'Three.js'] },
     { title: 'Hotelqueens.uz — Mehmonxona Sayti', description: "Queens Hotel mehmonxonasi uchun zamonaviy web sayt — xonalar katalogi, narxlar, galereya va onlayn bron qilish tizimi", tags: ['Next.js', 'Tailwind', 'Booking'] },
+    { title: "Qimmatyuklar.uz — Yuk E'lonlari Platformasi", description: "Logistika uchun yuk e'lonlari sayti — Telegram kanallaridan yig'ilgan fura yuklari lentasi, yo'nalishlar bo'yicha narx indeksi va $/km statistikasi, har 5 daqiqada yangilanadi; aloqa alohida bot orqali", tags: ['FastAPI', 'SQLite', 'Telegram Bot'] },
     // bottom row — telegram botlar
     { title: '@ilimbilimBot — AI Talaba Yordamchisi', description: "Universitet talabalari uchun AI yordamchi bot — taqdimot, referat, kurs ishi, insho, test va boshqa 15+ xizmat; DOCX/PDF eksport, Telegram Mini App va Stars to'lov integratsiyasi", tags: ['aiogram', 'FastAPI', 'Gemini AI', 'Mini App'] },
     { title: '@avtohujjat_bot — Transport Hujjat Boti', description: "Transport firmalari uchun avtomatik hujjat (ishonchnoma/putyovka) generator boti — firma+parol bilan kirish, moshina va haydovchilar bazasi (Excel orqali), tayyor Word DOCX hujjat", tags: ['Telegram Bot', 'aiogram', 'DOCX'] },
@@ -548,6 +510,7 @@ const projectsText = {
     { title: 'Ideal Agro Himoya — Агро Сайт', description: 'Сертифицированная система агро-защиты для фермеров — акарициды, инсектициды, фунгициды, гербициды и удобрения, сертификация ISO 9001', tags: ['React', 'Tailwind', 'Vite'] },
     { title: 'Koreyapro.uz — Консалтинг Сайт', description: 'Современный многоязычный сайт для Koreya Pro Center (Андижан) — курсы корейского языка, консалтинг по обучению в Корее, виза и поступление в университеты', tags: ['Next.js', 'Tailwind', 'Three.js'] },
     { title: 'Hotelqueens.uz — Сайт Отеля', description: 'Современный сайт для отеля Queens Hotel — каталог номеров, цены, галерея и система онлайн-бронирования', tags: ['Next.js', 'Tailwind', 'Booking'] },
+    { title: 'Qimmatyuklar.uz — Платформа грузовых объявлений', description: 'Сайт грузовых объявлений для логистики — лента грузов для фур, собранная из Telegram-каналов, индекс цен по направлениям и статистика $/км, обновление каждые 5 минут; контакт через отдельного бота', tags: ['FastAPI', 'SQLite', 'Telegram Bot'] },
     // bottom row — боты
     { title: '@ilimbilimBot — AI Помощник Студента', description: 'AI-бот для студентов вузов — генерация презентаций, рефератов, курсовых, эссе, тестов и 15+ услуг; экспорт DOCX/PDF, Telegram Mini App и оплата через Stars', tags: ['aiogram', 'FastAPI', 'Gemini AI', 'Mini App'] },
     { title: '@avtohujjat_bot — Бот транспортных документов', description: 'Бот для автоматической генерации транспортных документов (доверенность/путевой лист) — вход по компании+паролю, база машин и водителей (через Excel), готовый Word DOCX документ', tags: ['Telegram Bot', 'aiogram', 'DOCX'] },
@@ -559,6 +522,7 @@ const projectsText = {
     { title: 'Ideal Agro Himoya — Agro Site', description: 'Certified agro-protection system for farmers — acaricides, insecticides, fungicides, herbicides and fertilizers catalog, ISO 9001 certified', tags: ['React', 'Tailwind', 'Vite'] },
     { title: 'Koreyapro.uz — Consulting Site', description: 'Modern multilingual website for Koreya Pro Center (Andijan) — Korean language courses, study-in-Korea consulting, visa support and university admissions', tags: ['Next.js', 'Tailwind', 'Three.js'] },
     { title: 'Hotelqueens.uz — Hotel Website', description: 'Modern website for Queens Hotel — room catalog, pricing, gallery and online booking system', tags: ['Next.js', 'Tailwind', 'Booking'] },
+    { title: 'Qimmatyuklar.uz — Freight Listings Platform', description: 'Freight listings site for logistics — a feed of truck loads collected from Telegram channels, a price index by route and $/km statistics, refreshed every 5 minutes; contact goes through a separate bot', tags: ['FastAPI', 'SQLite', 'Telegram Bot'] },
     // bottom row — bots
     { title: '@ilimbilimBot — AI Student Assistant', description: 'AI-powered Telegram bot for university students — presentations, essays, coursework, tests and 15+ services; DOCX/PDF export, Telegram Mini App and Stars payment integration', tags: ['aiogram', 'FastAPI', 'Gemini AI', 'Mini App'] },
     { title: '@avtohujjat_bot — Transport Document Bot', description: 'Auto-document (waybill/proxy) generator bot for transport companies — login by firm+password, vehicle and driver database (via Excel), ready-to-use Word DOCX document', tags: ['Telegram Bot', 'aiogram', 'DOCX'] },
